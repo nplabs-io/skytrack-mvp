@@ -1,0 +1,11 @@
+logs/
+videos/
+*.pt
+*.onnx
+*.engine
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+*.swp

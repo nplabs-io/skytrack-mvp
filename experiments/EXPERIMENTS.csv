@@ -1,0 +1,1 @@
+run_id,date,chapter,git_commit,scenario,target,target_speed_mps,altitude_m,cam_tilt_deg,cam_hz,resolution,model,backend,precision,gui_on,recording_on,kp_yaw,kp_fwd,kd_yaw,kd_fwd,ki,duration_s,mean_rtf,proc_fps_p50,cam_fps_sim,infer_p50_ms,infer_p95_ms,pipeline_lat_p50_ms,pipeline_lat_p95_ms,transport_age_p50_ms,e2e_step_ms,track_in_band_pct,lost_events,notes
