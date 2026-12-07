@@ -94,3 +94,10 @@ class Mav:
 
     def land(self):
         self.set_mode("LAND")
+
+    def gimbal_pitch(self, deg):
+        """Gimbal'i eger. deg: 0 = duz ileri, -45 = 45 derece asagi, -90 = tam asagi.
+        MAV_CMD_DO_MOUNT_CONTROL, mod 2 = MAVLINK_TARGETING (RC'yi dinlemeyi birakir)."""
+        self._cmd(mavutil.mavlink.MAV_CMD_DO_MOUNT_CONTROL,
+                  deg, 0, 0, 0, 0, 0, mavutil.mavlink.MAV_MOUNT_MODE_MAVLINK_TARGETING)
+        print(f"[mav] gimbal pitch {deg} derece istendi")
