@@ -2,7 +2,7 @@
 # run_sim.sh - Gazebo (track_world) + SITL (gimbal) ayri pencerelerde acar.
 # Kullanim: bash scripts/run_sim.sh      Kapatma: bash scripts/stop_sim.sh
 MVP=/data/robotics/mvp
-if pgrep -f "gz sim" >/dev/null || pgrep -f arducopter >/dev/null; then
+if pgrep -f "gz sim|sim_vehicle|mavproxy|arducopter" >/dev/null; then
   echo "UYARI: Gazebo veya SITL zaten acik. Once: bash scripts/stop_sim.sh"
   exit 1
 fi
