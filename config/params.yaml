@@ -1,0 +1,24 @@
+# params.yaml - Ch5 sonunda secilen degerler (EXPERIMENTS ch5-001..006, DECISIONS D-015, D-016)
+# Simdilik kayit amacli; src/main.py ayni degerleri varsayilan olarak kullaniyor.
+ucus:
+  irtifa_m: 6.0          # D-014
+  gimbal_deg: -30.0      # D-014
+tespit:
+  model: yolo11n.pt
+  imgsz: 1280
+  conf: 0.15
+kontrol:
+  kp_yaw: 0.8            # rad/s, tam yatay hata icin
+  kp_fwd: 1.5            # m/s, tam dikey hata icin
+  ki: 0.0
+  kd: 0.0                # salinim yok, eklenmedi
+  olu_bant: 0.05
+  yaw_max: 0.8           # rad/s
+  v_max: 3.0             # m/s
+  kh: 0.5                # irtifa tutma
+  vz_max: 1.0
+  kayip_kare: 30         # 1 sn @30 FPS (D-015)
+sonuc:
+  K1_kesintisiz_s: 89.8  # ch5-004
+  K2_bantta_pct: 89.0    # ch5-004
+  K3_kayma_m: 0.97       # ch5-006
