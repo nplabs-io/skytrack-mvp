@@ -6,7 +6,7 @@ from ultralytics import YOLO
 
 
 class Detector:
-    def __init__(self, model="yolo11n.pt", conf=0.25, imgsz=640, device=0, cls=0):
+    def __init__(self, model="yolo11n.pt", conf=0.15, imgsz=1280, device=0, cls=0):
         self.model = YOLO(model)
         self.conf, self.imgsz, self.device, self.cls = conf, imgsz, device, cls
         dummy = np.zeros((480, 640, 3), np.uint8)

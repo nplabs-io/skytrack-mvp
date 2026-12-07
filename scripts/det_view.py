@@ -1,5 +1,5 @@
 """det_view.py - Kamera + YOLO canli. Kutu ciz, tespit orani ve sure olc.
-Kullanim: python scripts/det_view.py [sure_sn=0 (sinirsiz)] [model=yolo11n.pt]
+Kullanim: python scripts/det_view.py [sure_sn=0 (sinirsiz)] [model=yolo11n.pt] [imgsz=1280] [conf=0.15]
 Tuslar: q = cik, s = kareyi logs/frames/ icine kaydet"""
 import os, sys, time
 sys.path.insert(0, "/data/robotics/mvp/src")
@@ -13,7 +13,9 @@ sure = float(sys.argv[1]) if len(sys.argv) > 1 else 0
 model = sys.argv[2] if len(sys.argv) > 2 else "yolo11n.pt"
 os.makedirs("logs/frames", exist_ok=True)
 
-det = Detector(model)
+imgsz = int(sys.argv[3]) if len(sys.argv) > 3 else 1280
+conf = float(sys.argv[4]) if len(sys.argv) > 4 else 0.15
+det = Detector(model, conf=conf, imgsz=imgsz)
 cam = Camera()
 print("kare bekleniyor...")
 last, prev, kare, bulunan = -1, None, 0, 0
@@ -59,7 +61,7 @@ cv2.destroyAllWindows()
 if kare:
     s = np.array(sureler)
     gecen = time.monotonic() - t_basla
-    print(f"\n=== OZET ({model}) ===")
+    print(f"\n=== OZET ({model}, imgsz {imgsz}, conf {conf}) ===")
     print(f"sure {gecen:.1f} sn, kare {kare}, islenen fps {kare/gecen:.1f}")
     print(f"tespit orani %{100*bulunan/kare:.1f} ({bulunan}/{kare})")
     print(f"cikarim ms: p50 {np.percentile(s,50):.1f}  p95 {np.percentile(s,95):.1f}  max {s.max():.1f}")
