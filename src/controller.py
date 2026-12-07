@@ -43,12 +43,13 @@ class Controller:
 
     def __init__(self, kp_yaw=0.8, kp_fwd=1.5, ki_yaw=0.0, kd_yaw=0.0, ki_fwd=0.0, kd_fwd=0.0,
                  yaw_max=0.8, v_max=3.0, dead=0.05, fwd_on=True, lost_frames=15,
-                 h_ref=6.0, kh=0.5, vz_max=1.0):
+                 h_ref=6.0, kh=0.5, vz_max=1.0, ara_sonum=0.9):
         self.pid_yaw = PID(kp_yaw, ki_yaw, kd_yaw)
         self.pid_fwd = PID(kp_fwd, ki_fwd, kd_fwd)
         self.yaw_max, self.v_max, self.dead = yaw_max, v_max, dead
         self.fwd_on, self.lost_frames = fwd_on, lost_frames
         self.h_ref, self.kh, self.vz_max = h_ref, kh, vz_max
+        self.ara_sonum = ara_sonum   # ARA'da her kare son komut bu oranla kuculur (Ch6)
         self.miss, self.t_prev = 0, None
         self.last = (0.0, 0.0)   # son (vx, yaw_rate)
 
@@ -67,8 +68,9 @@ class Controller:
                 self.pid_yaw.reset(); self.pid_fwd.reset()
                 self.t_prev, self.last = None, (0.0, 0.0)
                 return 0.0, vz, 0.0, "KAYIP"
-            vx, yr = self.last                           # kisa kopma: son komutu tut
-            return vx, vz, yr, "ARA"
+            k = self.ara_sonum ** self.miss              # kisa kopma: son komutu SONDUREREK tut
+            vx, yr = self.last                           # (0.9: 5 kare %59, 18 kare %15, 30 kare %4)
+            return vx * k, vz, yr * k, "ARA"
         self.miss = 0
         dt = None if self.t_prev is None else t - self.t_prev
         self.t_prev = t

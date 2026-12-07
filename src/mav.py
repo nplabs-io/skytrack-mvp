@@ -95,6 +95,35 @@ class Mav:
     def land(self):
         self.set_mode("LAND")
 
+    def goto_local(self, x, y, z_down, timeout=25, tol=0.7):
+        """LOCAL_NED konumuna git (x kuzey, y dogu, z ASAGI; ev = 0,0). Ch6: kosular arasi eve donus."""
+        mask = 0b110111111000   # sadece konum
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            self.m.mav.set_position_target_local_ned_send(
+                0, self.sys, self.comp, mavutil.mavlink.MAV_FRAME_LOCAL_NED, mask,
+                x, y, z_down, 0, 0, 0, 0, 0, 0, 0, 0)
+            self.update()
+            p = self.local()
+            if p and ((p[0] - x) ** 2 + (p[1] - y) ** 2) ** 0.5 < tol:
+                print(f"[mav] eve donuldu ({p[0]:.1f}, {p[1]:.1f})")
+                return True
+            time.sleep(0.2)
+        print("[mav] eve donus zaman asimi")
+        return False
+
+    def wait_disarm(self, timeout=40):
+        """LAND sonrasi motorlar durana kadar bekle (bir sonraki kosu temiz baslasin)."""
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            self.update()
+            if not self.armed():
+                print("[mav] indi, motorlar durdu")
+                return True
+            time.sleep(0.2)
+        print("[mav] UYARI: disarm olmadi")
+        return False
+
     def gimbal_pitch(self, deg):
         """Gimbal'i eger. deg: 0 = duz ileri, -45 = 45 derece asagi, -90 = tam asagi.
         MAV_CMD_DO_MOUNT_CONTROL, mod 2 = MAVLINK_TARGETING (RC'yi dinlemeyi birakir)."""

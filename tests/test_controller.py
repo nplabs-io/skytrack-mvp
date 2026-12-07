@@ -71,7 +71,15 @@ def test_kisa_kopma_son_komut():
     c = Controller()
     _, _, yr0, _ = c.update(hedef(600, 240), W, H, 0.0)
     _, _, yr, d = c.update(None, W, H, 0.033)
-    assert d == "ARA" and yr == yr0
+    assert d == "ARA" and 0 < yr < yr0          # ayni yon, ama kuculmus (Ch6)
+
+
+def test_ara_sonumleniyor():
+    c = Controller(lost_frames=30)
+    vx0, _, yr0, _ = c.update(hedef(600, 20), W, H, 0.0)
+    for k in range(29):
+        vx, _, yr, d = c.update(None, W, H, 0.033 * (k + 1))
+    assert d == "ARA" and abs(yr) < 0.1 * abs(yr0) and abs(vx) < 0.1 * abs(vx0)
 
 
 def test_kayip_hover():
