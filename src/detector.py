@@ -18,7 +18,7 @@ class Detector:
         """frame: BGR. prev: onceki hedefin merkezi (cx, cy) veya None.
         Doner: (hedef, n_kutu, sure_ms). hedef = dict(box, conf, cx, cy) veya None."""
         t0 = time.perf_counter()
-        r = self.model.predict(frame, imgsz=self.imgsz, conf=self.conf, classes=[self.cls],
+        r = self.model.predict(frame, imgsz=self.imgsz, conf=self.conf, classes=self.cls if isinstance(self.cls, list) else [self.cls],
                                device=self.device, verbose=False)[0]
         xyxy = r.boxes.xyxy.cpu().numpy()
         confs = r.boxes.conf.cpu().numpy()

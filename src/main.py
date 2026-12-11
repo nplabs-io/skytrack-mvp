@@ -20,12 +20,13 @@ KP_FWD = float(sys.argv[4]) if len(sys.argv) > 4 else 1.5
 KD_YAW = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 KAYIP_SN = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
 SENARYO = sys.argv[7] if len(sys.argv) > 7 else ""
+HEDEF = sys.argv[8] if len(sys.argv) > 8 else "person"   # person | car (COCO 0 | 2)
 KAYIP_SURE = 10.0
 ALT, GIMBAL, BANT = 6.0, -30.0, 0.2     # D-014; K2 bandi +-%20
 KAYIP_KARE = 30                         # 1 sn; kose kayiplari en fazla 18 kare (D-015)
 
 ctl = Controller(kp_yaw=KP_YAW, kp_fwd=KP_FWD, kd_yaw=KD_YAW, fwd_on=ILERI, h_ref=ALT, lost_frames=KAYIP_KARE)
-det = Detector()
+det = Detector(cls={"car": 2, "arac": [2, 4, 7]}.get(HEDEF, 0))   # arac = car+airplane+truck (ch6-018)
 cam = Camera()
 stats = SimStats()
 mav = Mav()
