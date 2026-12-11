@@ -140,6 +140,7 @@ try:
 except KeyboardInterrupt:
     print("\nCtrl+C")
 finally:
+    sure_wall = time.monotonic() - t_basla   # takip suresi (eve donus/inis haric)
     mav.vel_body(0, 0, 0, 0)
     f.close()
     cv2.destroyAllWindows()
@@ -158,7 +159,6 @@ finally:
         print("KAYIP donemi yok")
     if pipe_ms:
         p = np.array(pipe_ms)
-        sure_wall = time.monotonic() - t_basla
         print(f"pipeline t3-t0 p50 {np.percentile(p, 50):.1f} ms  p95 {np.percentile(p, 95):.1f} ms  "
               f"islenen FPS {kare / sure_wall:.1f}")
     if rtfs:

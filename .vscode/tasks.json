@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1-GAZEBO",
+      "type": "shell",
+      "command": "bash -ic 'cd /data/robotics/mvp && gz sim ${input:gui} worlds/${input:dunya}'",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "sim", "focus": false }
+    },
+    {
+      "label": "2-SITL",
+      "type": "shell",
+      "command": "bash -ic 'sleep 15; source /home/users7/venv-ardupilot/bin/activate && cd /data/robotics/mvp/logs/sitl && sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console --out udp:127.0.0.1:14560 --add-param-file=/data/robotics/ardupilot_gazebo/config/gazebo-iris-gimbal.parm'",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "sim", "focus": false }
+    },
+    {
+      "label": "SIM BASLAT",
+      "dependsOn": ["1-GAZEBO", "2-SITL"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "SIM KAPAT",
+      "type": "shell",
+      "command": "bash /data/robotics/mvp/scripts/stop_sim.sh",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dunya",
+      "type": "pickString",
+      "description": "Hangi dunya?",
+      "options": [
+        { "label": "normal insan (1 m/s)", "value": "track_world.sdf" },
+        { "label": "hizli insan (2 m/s)", "value": "track_world_fast.sdf" }
+      ],
+      "default": "track_world.sdf"
+    },
+    {
+      "id": "gui",
+      "type": "pickString",
+      "description": "Gazebo ekrani?",
+      "options": [
+        { "label": "ekran acik", "value": "-v4 -r" },
+        { "label": "ekran kapali (gui0)", "value": "-s -v4 -r" }
+      ],
+      "default": "-v4 -r"
+    }
+  ]
+}
