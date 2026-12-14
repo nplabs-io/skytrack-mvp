@@ -72,5 +72,9 @@ Re-run the loss test with command decay, then a companion computer in the loop, 
 
 ## Credits
 
-- Gimbal model in `models/gimbal_small_3d` by Rhys Mainwaring (from the ardupilot_gazebo project), based on the MotorPixie 3D gimbal mesh on Thingiverse (thing 391130). See its `model.config`.
+- Gimbal model in `models/gimbal_small_3d` by Rhys Mainwaring (from the [ardupilot_gazebo](https://github.com/ArduPilot/ardupilot_gazebo) project, LGPL-3.0), based on the MotorPixie 3D gimbal mesh on Thingiverse (thing 391130). See its `model.config`.
 - Built on ArduPilot, Gazebo, pymavlink and Ultralytics YOLO11.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The gimbal model in `models/gimbal_small_3d` keeps its original LGPL-3.0 license (from ardupilot_gazebo).
